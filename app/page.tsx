@@ -15,6 +15,12 @@ export default function HomePage() {
       >
         free images
       </Link>
+      <Link 
+        href="/work" 
+        className="font-serif text-sm text-gray-700 hover:text-gray-900 transition-colors cursor-pointer mt-4"
+      >
+        work
+      </Link>
     </div>
   )
 }
