@@ -6,13 +6,12 @@ const blob = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/"
 // ratio: width / height of the crop, width: size of the piece
 // href is left out for works that have no detail page yet
 const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string; rainbow?: boolean; crop?: { x: number; y: number; w: number; h: number; sourceW: number; sourceH: number }; dissolveTo?: string; titleCard?: string }[] = [
+  { name: "fake doc", ratio: 2576 / 821, width: "w-[68vw] md:w-[400px]", offset: "ml-0", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798612968/fakedoc_sub_1_x1ss78.png", dissolveTo: "https://res.cloudinary.com/dibngz05a/image/upload/v1798612966/fakedoc_sub_2_wp4ywr.png", titleCard: "https://res.cloudinary.com/dibngz05a/image/upload/v1798613371/fakedoc_sub_3_bfuir1.png" },
   { name: "Wow Malkovich", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: "/01-sub.jpg" },
-  { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
-  { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
+  { name: "rose knife(we)", ratio: 1.75, width: "w-[54vw] md:w-[320px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
   { name: "서울서울서울", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798608840/seoul_sub_vxaxgf.gif" },
   { name: "story", ratio: 3.02, width: "w-[64vw] md:w-[380px]", offset: "ml-1", image: "/story_sub_1.png", rainbow: true },
   { name: "candycode", ratio: 3.04, width: "w-[66vw] md:w-[390px]", offset: "ml-0", image: "/candycode_sub.png", crop: { x: 556, y: 420, w: 544, h: 198, sourceW: 2466, sourceH: 812 } },
-  { name: "fake doc", ratio: 2576 / 821, width: "w-[68vw] md:w-[400px]", offset: "ml-0", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798612968/fakedoc_sub_1_x1ss78.png", dissolveTo: "https://res.cloudinary.com/dibngz05a/image/upload/v1798612966/fakedoc_sub_2_wp4ywr.png", titleCard: "https://res.cloudinary.com/dibngz05a/image/upload/v1798613371/fakedoc_sub_3_bfuir1.png" },
   { name: "santa", ratio: 2, width: "w-[64vw] md:w-[380px]", offset: "ml-2", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798615932/santa_sub_yuo83e.gif" },
   { name: "vanishing past", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-0", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798617359/vanishing_past_sub_e8rf1b.gif" },
   { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
@@ -34,17 +33,17 @@ const rainbowCss = `
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
 }
-/* fake doc, 5.5s loop: picture 1 (1.5s) > dissolve (1s) > picture 2 (1.5s) > cut to title (1.5s) > cut back */
+/* fake doc, 6.5s loop: picture 1 (1.5s) > dissolve (1s) > picture 2 (1.5s) > cut to title (2.5s) > cut back */
 @keyframes cross-dissolve {
-  0%, 27.27% { opacity: 0; }
-  45.45%, 100% { opacity: 1; }
+  0%, 23.07% { opacity: 0; }
+  38.46%, 100% { opacity: 1; }
 }
 @keyframes title-cut {
-  0%, 72.72% { opacity: 0; }
-  72.73%, 100% { opacity: 1; }
+  0%, 61.53% { opacity: 0; }
+  61.54%, 100% { opacity: 1; }
 }
-.dissolve { animation: cross-dissolve 5.5s linear infinite; }
-.title-cut { animation: title-cut 5.5s linear infinite; }
+.dissolve { animation: cross-dissolve 6.5s linear infinite; }
+.title-cut { animation: title-cut 6.5s linear infinite; }
 .rainbow {
   background: linear-gradient(115deg, #ff3b3b, #ff9f1c, #ffe600, #2ee66b, #00c2ff, #4b5bff, #b14bff, #ff3b9d, #ff3b3b, #ff9f1c, #ffe600, #2ee66b, #00c2ff);
   background-size: 300% 100%;
