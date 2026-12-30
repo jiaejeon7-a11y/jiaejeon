@@ -5,13 +5,13 @@ const blob = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/"
 
 // ratio: width / height of the crop, width: size of the piece
 // href is left out for works that have no detail page yet
-const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string; rainbow?: boolean }[] = [
+const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string; rainbow?: boolean; zoom?: { scale: number; origin: string } }[] = [
   { name: "Wow Malkovich", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: "/01-sub.jpg" },
   { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
   { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
   { name: "서울서울서울", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798608840/seoul_sub_vxaxgf.gif" },
   { name: "story", ratio: 3.02, width: "w-[64vw] md:w-[380px]", offset: "ml-1", image: "/story_sub_1.png", rainbow: true },
-  { name: "candycode", ratio: 3.04, width: "w-[66vw] md:w-[390px]", offset: "ml-0", image: "/candycode_sub.png" },
+  { name: "candycode", ratio: 3.04, width: "w-[66vw] md:w-[390px]", offset: "ml-0", image: "/candycode_sub.png", zoom: { scale: 2.6, origin: "16% 79%" } },
   { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
   { name: "제품 3", ratio: 2.8, width: "w-[70vw] md:w-[420px]", offset: "ml-0", href: "/product/3", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B73-DhxuGLrnyth8jqURExK7fwCujewz8U.jpg" },
   { name: "제품 4", ratio: 2.2, width: "w-[64vw] md:w-[380px]", offset: "ml-0", href: "/product/4", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png" },
@@ -19,17 +19,22 @@ const works: { name: string; ratio: number; width: string; offset: string; image
   { name: "제품 6", ratio: 2.6, width: "w-[66vw] md:w-[390px]", offset: "ml-1", href: "/product/6", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B76-6H3oQ8bn4dZ3e0o5mQGB0DiR9Uadlb.jpg" },
 ]
 
-// story: an Instagram-style gradient fades in over the image, then out again
+// story: a rainbow wipes in diagonally, covers the image, shimmers, then melts back to the original
 const rainbowCss = `
-@keyframes rainbow-fade {
-  0%, 40% { opacity: 0; }
-  60%, 80% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes rainbow-wipe {
+  0%, 35% { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); opacity: 1; }
+  48%, 80% { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); opacity: 1; }
+  96% { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); opacity: 0; }
+  100% { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); opacity: 0; }
+}
+@keyframes rainbow-shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 .rainbow {
-  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
-  mix-blend-mode: multiply;
-  animation: rainbow-fade 5s ease-in-out infinite;
+  background: linear-gradient(115deg, #ff3b3b, #ff9f1c, #ffe600, #2ee66b, #00c2ff, #4b5bff, #b14bff, #ff3b9d, #ff3b3b, #ff9f1c, #ffe600, #2ee66b, #00c2ff);
+  background-size: 300% 100%;
+  animation: rainbow-wipe 6s ease-in-out infinite, rainbow-shimmer 1.8s ease-in-out infinite alternate;
 }
 `
 
@@ -64,11 +69,24 @@ export default function WorkPage() {
                 alt={work.name}
                 width={800}
                 height={800}
-                unoptimized={isGif}
+                unoptimized={isGif || Boolean(work.zoom)}
                 className={`block h-auto transition-opacity duration-1500 ease-in-out hover:opacity-0 ${isGif ? "" : "object-cover"} ${work.width}`}
                 style={isGif ? undefined : { aspectRatio: work.ratio }}
               />
             )
+            if (work.zoom) {
+              // same frame, enlarged picture inside it
+              return (
+                <div
+                  key={work.name}
+                  className={`w-fit overflow-hidden transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.offset}`}
+                >
+                  <div style={{ transform: `scale(${work.zoom.scale})`, transformOrigin: work.zoom.origin }}>
+                    {picture}
+                  </div>
+                </div>
+              )
+            }
             if (work.rainbow) {
               return (
                 <div
