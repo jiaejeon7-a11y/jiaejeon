@@ -6,11 +6,11 @@ const products = [
   {
     id: 1,
     name: "제품 1",
-    ratio: 2.4,
+    ratio: 2.5,
     width: "w-[68vw] md:w-[400px]",
     position: "center",
     offset: "ml-2",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B71-JJaow7rRQzwOJKssFJeubpXW0V5fQP.jpg",
+    image: "/01-sub.jpg",
   },
   {
     id: 2,
