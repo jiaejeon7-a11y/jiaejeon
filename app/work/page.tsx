@@ -5,13 +5,13 @@ const blob = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/"
 
 // ratio: width / height of the crop, width: size of the piece
 // href is left out for works that have no detail page yet
-const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string; rainbow?: boolean; zoom?: { scale: number; origin: string } }[] = [
+const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string; rainbow?: boolean; crop?: { x: number; y: number; w: number; h: number; sourceW: number; sourceH: number } }[] = [
   { name: "Wow Malkovich", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: "/01-sub.jpg" },
   { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
   { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
   { name: "서울서울서울", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798608840/seoul_sub_vxaxgf.gif" },
   { name: "story", ratio: 3.02, width: "w-[64vw] md:w-[380px]", offset: "ml-1", image: "/story_sub_1.png", rainbow: true },
-  { name: "candycode", ratio: 3.04, width: "w-[66vw] md:w-[390px]", offset: "ml-0", image: "/candycode_sub.png", zoom: { scale: 2.6, origin: "16% 79%" } },
+  { name: "candycode", ratio: 3.04, width: "w-[66vw] md:w-[390px]", offset: "ml-0", image: "/candycode_sub.png", crop: { x: 556, y: 420, w: 544, h: 198, sourceW: 2466, sourceH: 812 } },
   { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
   { name: "제품 3", ratio: 2.8, width: "w-[70vw] md:w-[420px]", offset: "ml-0", href: "/product/3", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B73-DhxuGLrnyth8jqURExK7fwCujewz8U.jpg" },
   { name: "제품 4", ratio: 2.2, width: "w-[64vw] md:w-[380px]", offset: "ml-0", href: "/product/4", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png" },
@@ -69,21 +69,29 @@ export default function WorkPage() {
                 alt={work.name}
                 width={800}
                 height={800}
-                unoptimized={isGif || Boolean(work.zoom)}
+                unoptimized={isGif}
                 className={`block h-auto transition-opacity duration-1500 ease-in-out hover:opacity-0 ${isGif ? "" : "object-cover"} ${work.width}`}
                 style={isGif ? undefined : { aspectRatio: work.ratio }}
               />
             )
-            if (work.zoom) {
-              // same frame, enlarged picture inside it
+            if (work.crop) {
+              // show only this part of the original picture
+              const { x, y, w, h, sourceW, sourceH } = work.crop
               return (
                 <div
                   key={work.name}
-                  className={`w-fit overflow-hidden transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.offset}`}
+                  className={`relative overflow-hidden transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.width} ${work.offset}`}
+                  style={{ aspectRatio: `${w} / ${h}` }}
                 >
-                  <div style={{ transform: `scale(${work.zoom.scale})`, transformOrigin: work.zoom.origin }}>
-                    {picture}
-                  </div>
+                  <Image
+                    src={work.image}
+                    alt={work.name}
+                    width={sourceW}
+                    height={sourceH}
+                    unoptimized
+                    className="absolute h-auto max-w-none"
+                    style={{ width: `${(sourceW / w) * 100}%`, left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%` }}
+                  />
                 </div>
               )
             }
