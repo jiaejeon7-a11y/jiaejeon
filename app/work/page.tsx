@@ -1,62 +1,20 @@
 import Image from "next/image"
 import Link from "next/link"
 
-// ratio: width / height of the crop, width: size of the piece, position: which part stays in the crop
-const products = [
-  {
-    id: 1,
-    name: "제품 1",
-    ratio: 2.5,
-    width: "w-[68vw] md:w-[400px]",
-    position: "center",
-    offset: "ml-2",
-    image: "/01-sub.jpg",
-  },
-  {
-    id: 2,
-    name: "제품 2",
-    ratio: 1.6,
-    width: "w-[60vw] md:w-[350px]",
-    position: "center",
-    offset: "ml-2",
-    image: "/city-collage-sub.png",
-  },
-  {
-    id: 3,
-    name: "제품 3",
-    ratio: 1.75,
-    width: "w-[70vw] md:w-[420px]",
-    position: "center",
-    offset: "ml-0",
-    image: "/rose-knife-we-sub.png",
-  },
-  {
-    id: 4,
-    name: "제품 4",
-    ratio: 2.2,
-    width: "w-[64vw] md:w-[380px]",
-    position: "center",
-    offset: "ml-0",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png",
-  },
-  {
-    id: 5,
-    name: "제품 5",
-    ratio: 1.7,
-    width: "w-[42vw] md:w-[240px]",
-    position: "center",
-    offset: "ml-0",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B75-2l6SXg8XE4hb3kVhHFPEitMDHVxXqO.jpg",
-  },
-  {
-    id: 6,
-    name: "제품 6",
-    ratio: 2.6,
-    width: "w-[66vw] md:w-[390px]",
-    position: "center",
-    offset: "ml-1",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B76-6H3oQ8bn4dZ3e0o5mQGB0DiR9Uadlb.jpg",
-  },
+const blob = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/"
+
+// ratio: width / height of the crop, width: size of the piece
+// href is left out for works that have no detail page yet
+const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string }[] = [
+  { name: "01", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "/01-sub.jpg" },
+  { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
+  { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
+  { name: "제품 1", ratio: 2.4, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B71-JJaow7rRQzwOJKssFJeubpXW0V5fQP.jpg" },
+  { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
+  { name: "제품 3", ratio: 2.8, width: "w-[70vw] md:w-[420px]", offset: "ml-0", href: "/product/3", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B73-DhxuGLrnyth8jqURExK7fwCujewz8U.jpg" },
+  { name: "제품 4", ratio: 2.2, width: "w-[64vw] md:w-[380px]", offset: "ml-0", href: "/product/4", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png" },
+  { name: "제품 5", ratio: 1.7, width: "w-[42vw] md:w-[240px]", offset: "ml-0", href: "/product/5", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B75-2l6SXg8XE4hb3kVhHFPEitMDHVxXqO.jpg" },
+  { name: "제품 6", ratio: 2.6, width: "w-[66vw] md:w-[390px]", offset: "ml-1", href: "/product/6", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B76-6H3oQ8bn4dZ3e0o5mQGB0DiR9Uadlb.jpg" },
 ]
 
 export default function WorkPage() {
@@ -69,7 +27,7 @@ export default function WorkPage() {
         aria-label="Back to home"
       >
         <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/shopbackgraphic-gsp6xSREHWIHMaQItX32IY1G50QPxP.png"
+          src={blob + "shopbackgraphic-gsp6xSREHWIHMaQItX32IY1G50QPxP.png"}
           alt="Back"
           width={24}
           height={32}
@@ -80,7 +38,7 @@ export default function WorkPage() {
       {/* Background Image */}
       <div className="fixed inset-0 -z-10">
         <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/background1.JPG-YRmBYD04REGKFKURyQ7pc1Zake9H33.jpeg"
+          src={blob + "background1.JPG-YRmBYD04REGKFKURyQ7pc1Zake9H33.jpeg"}
           alt="Background"
           fill
           className="object-cover"
@@ -92,18 +50,27 @@ export default function WorkPage() {
       {/* Vertical collage, left of center */}
       <main className="relative z-10 min-h-screen py-20">
         <section className="ml-[10vw] flex flex-col items-start md:ml-[16vw]">
-          {products.map((product) => (
-            <Link key={product.id} href={`/product/${product.id}`} className={`block w-fit ${product.offset}`}>
+          {works.map((work) => {
+            const picture = (
               <Image
-                src={product.image}
-                alt={product.name}
+                src={work.image}
+                alt={work.name}
                 width={800}
                 height={800}
-                className={`block h-auto object-cover cursor-pointer transition-opacity duration-1500 ease-in-out hover:opacity-0 ${product.width}`}
-                style={{ aspectRatio: product.ratio, objectPosition: product.position }}
+                className={`block h-auto object-cover transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.width}`}
+                style={{ aspectRatio: work.ratio }}
               />
-            </Link>
-          ))}
+            )
+            return work.href ? (
+              <Link key={work.name} href={work.href} className={`block w-fit ${work.offset}`}>
+                {picture}
+              </Link>
+            ) : (
+              <div key={work.name} className={`w-fit ${work.offset}`}>
+                {picture}
+              </div>
+            )
+          })}
         </section>
       </main>
     </div>
