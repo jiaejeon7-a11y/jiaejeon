@@ -63,7 +63,7 @@ const rainbowCss = `
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen relative overflow-x-hidden max-w-full bg-[#51accc]">
+    <div className="min-h-screen relative overflow-x-hidden max-w-full bg-white">
       <style>{rainbowCss}</style>
 
       {/* Back Button - Pedestrian Walking Icon */}
