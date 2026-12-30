@@ -9,7 +9,7 @@ const works: { name: string; ratio: number; width: string; offset: string; image
   { name: "Wow Malkovich", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: "/01-sub.jpg" },
   { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
   { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
-  { name: "서울서울서울", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "/seoul-seoul-seoul-thumb.webp" },
+  { name: "서울서울서울", ratio: 2, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "https://res.cloudinary.com/dibngz05a/image/upload/v1798608840/seoul_sub_vxaxgf.gif" },
   { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
   { name: "제품 3", ratio: 2.8, width: "w-[70vw] md:w-[420px]", offset: "ml-0", href: "/product/3", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B73-DhxuGLrnyth8jqURExK7fwCujewz8U.jpg" },
   { name: "제품 4", ratio: 2.2, width: "w-[64vw] md:w-[380px]", offset: "ml-0", href: "/product/4", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png" },
@@ -57,6 +57,7 @@ export default function WorkPage() {
                 alt={work.name}
                 width={800}
                 height={800}
+                unoptimized={work.image.endsWith(".gif")}
                 className={`block h-auto object-cover transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.width}`}
                 style={{ aspectRatio: work.ratio }}
               />
