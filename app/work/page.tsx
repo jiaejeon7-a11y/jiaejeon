@@ -6,10 +6,9 @@ const blob = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/"
 // ratio: width / height of the crop, width: size of the piece
 // href is left out for works that have no detail page yet
 const works: { name: string; ratio: number; width: string; offset: string; image: string; href?: string }[] = [
-  { name: "01", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", image: "/01-sub.jpg" },
+  { name: "Wow Malkovich", ratio: 2.5, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: "/01-sub.jpg" },
   { name: "city collage", ratio: 1.6, width: "w-[60vw] md:w-[350px]", offset: "ml-2", image: "/city-collage-sub.png" },
   { name: "rose knife(we)", ratio: 1.75, width: "w-[70vw] md:w-[420px]", offset: "ml-0", image: "/rose-knife-we-sub.png" },
-  { name: "제품 1", ratio: 2.4, width: "w-[68vw] md:w-[400px]", offset: "ml-2", href: "/product/1", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B71-JJaow7rRQzwOJKssFJeubpXW0V5fQP.jpg" },
   { name: "제품 2", ratio: 2, width: "w-[60vw] md:w-[350px]", offset: "ml-2", href: "/product/2", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B72-2LiuBizTPvyHnkZJlPPWNaeTBB0qHM.jpg" },
   { name: "제품 3", ratio: 2.8, width: "w-[70vw] md:w-[420px]", offset: "ml-0", href: "/product/3", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B73-DhxuGLrnyth8jqURExK7fwCujewz8U.jpg" },
   { name: "제품 4", ratio: 2.2, width: "w-[64vw] md:w-[380px]", offset: "ml-0", href: "/product/4", image: blob + "%E1%84%8C%E1%85%A6%E1%84%91%E1%85%AE%E1%86%B74-nhoSXU7cPQ93Hg96wLr6qoNN15KpoD.png" },
