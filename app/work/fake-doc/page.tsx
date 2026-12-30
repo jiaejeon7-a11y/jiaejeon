@@ -18,11 +18,24 @@ const EPISODES = [
   { fake: `${CLOUD}/v1798649083/work/fake-doc/fake_06.png`, real: `${CLOUD}/v1798649084/work/fake-doc/real_06.jpg`, fit: "cover", bg: "#000000", y: 65, link: "" },
 ]
 
+// typewriter-like font for both Korean and English
+const MONO = '"IBM Plex Mono", "Nanum Gothic Coding", monospace'
+const FONT_CSS =
+  "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Nanum+Gothic+Coding&display=swap');"
+
+const TEXT_KO =
+  "〈Fake Documentary(no cap)〉은 패러디와 둠스크롤링(doomscrolling)에 대한 관심에서 출발한 영화다. 영화는 특정 시기에 마주한 인터넷과 일상의 정보들을 재연하며 끝말잇기처럼 이어진다. 유명 인터넷 강사의 '음모'에서 출발한 의심은 중국 영화 속 자결한 장군의 음모(성기의 털)로, 중국 영화의 반복되는 자결 클리셰는 '부재하기'에 대한 상상으로. 내가 마주한 현실의 조각들은 때로 무엇에도 무너지지 않을 온전한 세계처럼 보인다."
+
+const TEXT_EN =
+  'Fake Documentary (no cap) is a film that grew out of my interest in parody and doomscrolling. It reenacts information I encountered online and in everyday life during a particular period, linking it all together like a game of word chain. A suspicion sparked by the eummo (음모, "conspiracy") of a famous online lecturer, for instance, shifts to the eummo (음모, "pubic hair") of a general who takes his own life in a Chinese film; the recurring suicide trope of Chinese cinema, in turn, into imagining how one might be absent. The fragments of reality I encounter sometimes appear to be complete worlds that nothing could bring down.'
+
 export default function FakeDocPage() {
   const id = YOUTUBE_URL.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1]
 
   return (
     <main className="min-h-screen bg-black px-4 pb-24 pt-8">
+      <style>{FONT_CSS}</style>
+
       <Link href="/work" className="fixed left-6 top-6 text-sm text-white/60 hover:text-white">
         ← work
       </Link>
@@ -64,13 +77,22 @@ export default function FakeDocPage() {
                   target="_blank"
                   rel="noreferrer"
                   className="absolute bottom-1 right-2 text-sm font-light text-[#6fb1ff] underline underline-offset-4 hover:text-[#2f7fe0] md:bottom-2 md:right-3 md:text-base"
-                  style={{ fontFamily: '"Apple SD Gothic Neo", "Noto Sans KR", sans-serif' }}
+                  style={{ fontFamily: MONO }}
                 >
                   Link
                 </a>
               )}
             </div>
           </div>
+        ))}
+      </section>
+
+      {/* each line of text sits on its own white stripe */}
+      <section className="mx-auto mt-24 flex w-[92%] max-w-[880px] flex-col gap-10">
+        {[TEXT_KO, TEXT_EN].map((text, i) => (
+          <p key={i} lang={i === 0 ? "ko" : "en"} className="break-keep text-[13px] leading-[1.7] md:text-[15px]" style={{ fontFamily: MONO }}>
+            <span className="box-decoration-clone bg-white px-1 py-[3px] font-light text-[#777]">{text}</span>
+          </p>
         ))}
       </section>
     </main>
