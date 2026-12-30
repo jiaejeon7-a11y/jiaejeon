@@ -7,22 +7,15 @@ const TITLE_IMAGE = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQD
 
 const CLOUD = "https://res.cloudinary.com/dibngz05a/image/upload"
 
-// left: my reenactment, right: the original. Paste each original's address into link.
+// left: my reenactment, right: the original
+// fit "contain" keeps the whole original and fills the sides with bg; "cover" fills the box and trims the edges
 const EPISODES = [
-  {
-    fake: `${CLOUD}/v1798640923/work/fake-doc/fake_01.png`,
-    real: `${CLOUD}/v1798640925/work/fake-doc/real_01.png`,
-    title: "시간은 우리가 생각하는 것보다 훨씬 빠르다",
-    source: "YouTube @mind_upp (출처: 정승제) · 링크는 정승제 모음 재생목록",
-    link: "https://youtube.com/playlist?list=PLL9KmnZaL9OcTQ06lFvN1UKTu6obCWilD",
-  },
-  {
-    fake: `${CLOUD}/v1798640926/work/fake-doc/fake_02.png`,
-    real: `${CLOUD}/v1798640927/work/fake-doc/real_02.png`,
-    title: "西楚霸王 The Great Conqueror's Concubine",
-    source: "1994 서초패왕",
-    link: "https://www.youtube.com/watch?v=kCxFxYEuXb4&t=10485s",
-  },
+  { fake: `${CLOUD}/v1798640923/work/fake-doc/fake_01.png`, real: `${CLOUD}/v1798640925/work/fake-doc/real_01.png`, fit: "cover", bg: "#ffffff", y: 50, link: "https://youtube.com/playlist?list=PLL9KmnZaL9OcTQ06lFvN1UKTu6obCWilD" },
+  { fake: `${CLOUD}/v1798640926/work/fake-doc/fake_02.png`, real: `${CLOUD}/v1798640927/work/fake-doc/real_02.png`, fit: "contain", bg: "#ffffff", y: 50, link: "https://www.youtube.com/watch?v=kCxFxYEuXb4&t=10485s" },
+  { fake: `${CLOUD}/v1798649079/work/fake-doc/fake_03.png`, real: `${CLOUD}/v1798649080/work/fake-doc/real_03.png`, fit: "cover", bg: "#ffffff", y: 50, link: "https://youtu.be/OkBD0qbbNZo" },
+  { fake: `${CLOUD}/v1798649081/work/fake-doc/fake_04.jpg`, real: `${CLOUD}/v1798649081/work/fake-doc/real_04.jpg`, fit: "contain", bg: "#2a282b", y: 50, link: "https://zeta-ai.io/ko/plots/3b14f5c8-a2a1-4044-820c-29006cc8de8b/profile" },
+  { fake: `${CLOUD}/v1798649082/work/fake-doc/fake_05.jpg`, real: `${CLOUD}/v1798649082/work/fake-doc/real_05.jpg`, fit: "contain", bg: "#ffffff", y: 50, link: "" },
+  { fake: `${CLOUD}/v1798649083/work/fake-doc/fake_06.png`, real: `${CLOUD}/v1798649084/work/fake-doc/real_06.jpg`, fit: "cover", bg: "#000000", y: 65, link: "" },
 ]
 
 export default function FakeDocPage() {
@@ -54,30 +47,29 @@ export default function FakeDocPage() {
         )}
       </div>
 
-      <section className="mx-auto mt-24 flex max-w-5xl flex-col gap-20">
+      <section className="mx-auto mt-24 flex w-[92%] max-w-[880px] flex-col gap-8">
         {EPISODES.map((episode, i) => (
-          <div key={episode.title} className="grid items-start gap-3 md:grid-cols-2">
-            <img src={episode.fake} alt={`episode ${i + 1} reenactment`} className="block h-auto w-full" />
-            <figure>
-              {/* only the word "Link" is clickable, not the picture */}
-              <div className="relative">
-                <img src={episode.real} alt={episode.title} className="block h-auto w-full" />
-                {episode.link && (
-                  <a
-                    href={episode.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="absolute bottom-2 right-3 text-lg font-bold text-[#6fb1ff] underline underline-offset-4 hover:text-[#2f7fe0]"
-                  >
-                    Link
-                  </a>
-                )}
-              </div>
-              <figcaption className="mt-3 text-sm leading-relaxed text-white/80">
-                <span>{episode.title}</span>
-                <span className="block text-white/50">{episode.source}</span>
-              </figcaption>
-            </figure>
+          <div key={episode.real} className="grid grid-cols-2">
+            <img src={episode.fake} alt={`episode ${i + 1} reenactment`} className="aspect-video h-full w-full object-cover" />
+            <div className="relative aspect-video" style={{ backgroundColor: episode.bg }}>
+              <img
+                src={episode.real}
+                alt={`episode ${i + 1} original`}
+                className={`absolute inset-0 h-full w-full ${episode.fit === "cover" ? "object-cover" : "object-contain"}`}
+                style={{ objectPosition: `50% ${episode.y}%` }}
+              />
+              {episode.link && (
+                <a
+                  href={episode.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute bottom-1 right-2 text-sm font-light text-[#6fb1ff] underline underline-offset-4 hover:text-[#2f7fe0] md:bottom-2 md:right-3 md:text-base"
+                  style={{ fontFamily: '"Apple SD Gothic Neo", "Noto Sans KR", sans-serif' }}
+                >
+                  Link
+                </a>
+              )}
+            </div>
           </div>
         ))}
       </section>
