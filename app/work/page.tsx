@@ -19,7 +19,7 @@ const works: { name: string; ratio: number; width: string; offset: string; image
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen relative overflow-x-hidden max-w-full">
+    <div className="min-h-screen relative overflow-x-hidden max-w-full bg-[#51accc]">
       {/* Back Button - Pedestrian Walking Icon */}
       <Link 
         href="/" 
@@ -34,18 +34,6 @@ export default function WorkPage() {
           className="w-6 h-auto"
         />
       </Link>
-
-      {/* Background Image */}
-      <div className="fixed inset-0 -z-10">
-        <Image
-          src={blob + "background1.JPG-YRmBYD04REGKFKURyQ7pc1Zake9H33.jpeg"}
-          alt="Background"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
 
       {/* Vertical collage, left of center */}
       <main className="relative z-10 min-h-screen py-20">
