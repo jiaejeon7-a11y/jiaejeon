@@ -39,15 +39,16 @@ export default function WorkPage() {
       <main className="relative z-10 min-h-screen py-20">
         <section className="ml-[10vw] flex flex-col items-start md:ml-[16vw]">
           {works.map((work) => {
+            const isGif = work.image.endsWith(".gif")
             const picture = (
               <Image
                 src={work.image}
                 alt={work.name}
                 width={800}
                 height={800}
-                unoptimized={work.image.endsWith(".gif")}
-                className={`block h-auto object-cover transition-opacity duration-1500 ease-in-out hover:opacity-0 ${work.width}`}
-                style={{ aspectRatio: work.ratio }}
+                unoptimized={isGif}
+                className={`block h-auto transition-opacity duration-1500 ease-in-out hover:opacity-0 ${isGif ? "" : "object-cover"} ${work.width}`}
+                style={isGif ? undefined : { aspectRatio: work.ratio }}
               />
             )
             return work.href ? (
